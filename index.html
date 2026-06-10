@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIRIMBINHA</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --space-black: #07080f;
+    --deep-blue: #0d1123;
+    --vasco-red: #cc1019;
+    --vasco-white: #f0f0f0;
+    --moon-gray: #b8bcc8;
+    --star-glow: rgba(204, 16, 25, 0.6);
+  }
+
+  html, body {
+    min-height: 100%;
+    background: var(--space-black);
+    color: var(--vasco-white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── STARFIELD ── */
+  #starfield {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ── EARTH GLOW ── */
+  .earth-glow {
+    position: fixed;
+    bottom: -180px;
+    left: -120px;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%,
+      #1a3a6e 0%, #0d2244 35%, #060d1f 65%, transparent 80%);
+    filter: blur(2px);
+    opacity: 0.55;
+    z-index: 0;
+    animation: earthPulse 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes earthPulse {
+    from { opacity: 0.45; transform: scale(1); }
+    to   { opacity: 0.65; transform: scale(1.04); }
+  }
+
+  /* ── NEBULA ── */
+  .nebula {
+    position: fixed;
+    top: -10%;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+      rgba(100, 0, 20, 0.18) 0%,
+      rgba(40, 0, 80, 0.10) 40%,
+      transparent 70%);
+    filter: blur(60px);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  /* ── AVATAR ── */
+  .avatar-wrap {
+    position: relative;
+    margin-bottom: 28px;
+  }
+
+  .avatar-ring {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    padding: 3px;
+    background: conic-gradient(
+      var(--vasco-red) 0deg,
+      #fff 90deg,
+      var(--vasco-red) 180deg,
+      #fff 270deg,
+      var(--vasco-red) 360deg
+    );
+    animation: ringRotate 6s linear infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @keyframes ringRotate {
+    to { transform: rotate(360deg); }
+  }
+
+  .avatar-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--space-black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 52px;
+    overflow: hidden;
+  }
+
+  /* ── TITLE ── */
+  .title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 12vw, 5.5rem);
+    letter-spacing: 0.06em;
+    line-height: 1;
+    text-align: center;
+    background: linear-gradient(180deg,
+      #ffffff 0%,
+      #c8c8c8 40%,
+      #888 70%,
+      #555 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 18px rgba(255,255,255,0.25))
+            drop-shadow(0 0 40px rgba(204,16,25,0.3));
+    margin-bottom: 8px;
+    position: relative;
+  }
+
+  .title::after {
+    content: 'BIRIMBINHA';
+    position: absolute;
+    inset: 0;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: inherit;
+    letter-spacing: inherit;
+    background: linear-gradient(180deg, rgba(255,255,255,0.08), transparent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: blur(8px);
+    z-index: -1;
+  }
+
+  /* ── CROSS BADGE ── */
+  .vasco-cross {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--moon-gray);
+    margin-bottom: 40px;
+    backdrop-filter: blur(8px);
+  }
+
+  .cross-icon {
+    width: 14px;
+    height: 14px;
+    position: relative;
+  }
+
+  .cross-icon::before,
+  .cross-icon::after {
+    content: '';
+    position: absolute;
+    background: var(--vasco-red);
+    border-radius: 1px;
+  }
+
+  .cross-icon::before {
+    width: 3px; height: 100%;
+    left: 50%; transform: translateX(-50%);
+  }
+
+  .cross-icon::after {
+    width: 100%; height: 3px;
+    top: 50%; transform: translateY(-50%);
+  }
+
+  /* ── LINKS ── */
+  .links {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .link-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 18px 24px;
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--vasco-white);
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid transparent;
+  }
+
+  .link-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: inherit;
+  }
+
+  .link-btn:hover {
+    transform: translateY(-3px) scale(1.015);
+  }
+
+  .link-btn:active {
+    transform: translateY(0) scale(0.99);
+  }
+
+  /* Instagram */
+  .btn-insta {
+    background: linear-gradient(135deg,
+      rgba(131,58,180,0.25) 0%,
+      rgba(253,29,29,0.18) 50%,
+      rgba(252,176,69,0.18) 100%);
+    border-color: rgba(253,29,29,0.3);
+    box-shadow: 0 4px 20px rgba(253,29,29,0.12);
+  }
+
+  .btn-insta:hover {
+    box-shadow: 0 8px 32px rgba(253,29,29,0.28),
+                0 0 0 1px rgba(253,29,29,0.4);
+  }
+
+  /* YouTube */
+  .btn-yt {
+    background: linear-gradient(135deg,
+      rgba(204,16,25,0.25) 0%,
+      rgba(150,10,18,0.18) 100%);
+    border-color: rgba(204,16,25,0.35);
+    box-shadow: 0 4px 20px rgba(204,16,25,0.15);
+  }
+
+  .btn-yt:hover {
+    box-shadow: 0 8px 32px rgba(204,16,25,0.35),
+                0 0 0 1px rgba(204,16,25,0.5);
+  }
+
+  /* Twitch */
+  .btn-twitch {
+    background: linear-gradient(135deg,
+      rgba(100,65,165,0.28) 0%,
+      rgba(60,30,120,0.20) 100%);
+    border-color: rgba(100,65,165,0.38);
+    box-shadow: 0 4px 20px rgba(100,65,165,0.15);
+  }
+
+  .btn-twitch:hover {
+    box-shadow: 0 8px 32px rgba(100,65,165,0.35),
+                0 0 0 1px rgba(100,65,165,0.5);
+  }
+
+  .btn-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .btn-icon svg { width: 22px; height: 22px; }
+
+  .btn-insta .btn-icon { background: rgba(253,29,29,0.15); }
+  .btn-yt    .btn-icon { background: rgba(204,16,25,0.2);  }
+  .btn-twitch .btn-icon { background: rgba(100,65,165,0.2); }
+
+  .btn-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .btn-name {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .btn-sub {
+    font-size: 0.72rem;
+    color: var(--moon-gray);
+    font-weight: 400;
+    letter-spacing: 0.03em;
+  }
+
+  .btn-arrow {
+    font-size: 1.1rem;
+    opacity: 0.4;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .link-btn:hover .btn-arrow {
+    opacity: 0.9;
+    transform: translateX(4px);
+  }
+
+  /* ── SHIMMER METEOR ── */
+  .meteor {
+    position: fixed;
+    width: 2px;
+    height: 80px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), transparent);
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 0;
+    animation: meteorFall linear forwards;
+    opacity: 0;
+  }
+
+  @keyframes meteorFall {
+    0%   { opacity: 0; transform: translateY(-100px) rotate(25deg); }
+    5%   { opacity: 1; }
+    80%  { opacity: 0.6; }
+    100% { opacity: 0; transform: translateY(110vh) rotate(25deg); }
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 48px;
+    text-align: center;
+    font-size: 0.68rem;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ── REDUCED MOTION ── */
+  @media (prefers-reduced-motion: reduce) {
+    .avatar-ring, .earth-glow { animation: none; }
+    .link-btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+<div class="earth-glow"></div>
+<div class="nebula"></div>
+
+<div class="container">
+
+  <div class="avatar-wrap">
+    <div class="avatar-ring">
+      <div class="avatar-inner">🐱</div>
+    </div>
+  </div>
+
+  <h1 class="title">BIRIMBINHA</h1>
+
+  <div class="vasco-cross">
+    <span class="cross-icon"></span>
+    Vasco da Gama • Lua acima de tudo
+  </div>
+
+  <nav class="links" aria-label="Redes sociais">
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/birimbinhaoff/" target="_blank" rel="noopener" class="link-btn btn-insta">
+      <div class="btn-icon">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="20" height="20" rx="6" stroke="#f77" stroke-width="1.8"/>
+          <circle cx="12" cy="12" r="4.5" stroke="#f99" stroke-width="1.8"/>
+          <circle cx="17.5" cy="6.5" r="1.2" fill="#faa"/>
+        </svg>
+      </div>
+      <div class="btn-text">
+        <span class="btn-name">Instagram</span>
+        <span class="btn-sub">@birimbinha</span>
+      </div>
+      <span class="btn-arrow">›</span>
+    </a>
+
+    <!-- YouTube -->
+    <a href="https://www.youtube.com/@birimbinhaoff" target="_blank" rel="noopener" class="link-btn btn-yt">
+      <div class="btn-icon">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="5" width="20" height="14" rx="4" stroke="#f55" stroke-width="1.8"/>
+          <polygon points="10,8.5 16,12 10,15.5" fill="#f55"/>
+        </svg>
+      </div>
+      <div class="btn-text">
+        <span class="btn-name">YouTube</span>
+        <span class="btn-sub">Inscreva-se no canal</span>
+      </div>
+      <span class="btn-arrow">›</span>
+    </a>
+
+    <!-- Twitch -->
+    <a href="https://www.twitch.tv/birimbinhaoff" target="_blank" rel="noopener" class="link-btn btn-twitch">
+      <div class="btn-icon">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 2L3 6v13h5v3h4l3-3h4l4-4V2H4z" stroke="#b08fdf" stroke-width="1.8" stroke-linejoin="round"/>
+          <line x1="9" y1="7" x2="9" y2="13" stroke="#b08fdf" stroke-width="2" stroke-linecap="round"/>
+          <line x1="14" y1="7" x2="14" y2="13" stroke="#b08fdf" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="btn-text">
+        <span class="btn-name">Twitch</span>
+        <span class="btn-sub">Live ao vivo!</span>
+      </div>
+      <span class="btn-arrow">›</span>
+    </a>
+
+  </nav>
+
+  <footer class="footer">
+    birimbinha • desde a lua até a terra
+  </footer>
+
+</div>
+
+<script>
+/* ── STARFIELD ── */
+(function() {
+  const canvas = document.getElementById('starfield');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+
+  function resize() {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  function initStars(n) {
+    stars = [];
+    for (let i = 0; i < n; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.2 + 0.2,
+        alpha: Math.random() * 0.7 + 0.2,
+        speed: Math.random() * 0.4 + 0.05,
+        twinkle: Math.random() * Math.PI * 2,
+        twinkleSpeed: 0.008 + Math.random() * 0.015,
+        red: Math.random() < 0.06
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const s of stars) {
+      s.twinkle += s.twinkleSpeed;
+      const a = s.alpha * (0.6 + 0.4 * Math.sin(s.twinkle));
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = s.red
+        ? `rgba(255,120,120,${a})`
+        : `rgba(220,230,255,${a})`;
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', () => {
+    resize();
+    initStars(260);
+  });
+
+  resize();
+  initStars(260);
+  draw();
+})();
+
+/* ── METEORS ── */
+function spawnMeteor() {
+  const m = document.createElement('div');
+  m.className = 'meteor';
+  m.style.left  = (20 + Math.random() * 70) + 'vw';
+  m.style.top   = '0';
+  const dur = 1.4 + Math.random() * 1.6;
+  m.style.animation = `meteorFall ${dur}s linear forwards`;
+  document.body.appendChild(m);
+  setTimeout(() => m.remove(), dur * 1000 + 200);
+}
+
+setInterval(() => {
+  if (Math.random() < 0.5) spawnMeteor();
+}, 2400);
+</script>
+</body>
+</html>
